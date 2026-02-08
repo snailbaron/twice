@@ -1,0 +1,19 @@
+load("@bazel_env.bzl", "bazel_env")
+load("@snailbaron-compilation-database//:compdb.bzl", "compilation_database")
+
+bazel_env(
+    name = "env",
+    tools = {
+        "buildifier": "@buildifier//file",
+        "clang-format": "@llvm//:bin/clang-format",
+        "clang-tidy": "@llvm//:bin/clang-tidy",
+        "pre-commit": "@pre-commit",
+    },
+)
+
+compilation_database(
+    name = "db",
+    srcs = [
+        "//src/twice",
+    ],
+)

@@ -1,0 +1,10 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "cmake")
+
+cmake(
+    name = "sdl",
+    generate_args = ["-GNinja"],
+    lib_source = "@sdl//:files",
+    out_include_dir = "include",
+    out_shared_libs = ["libSDL3.so"],
+    visibility = ["//:__subpackages__"],
+)
