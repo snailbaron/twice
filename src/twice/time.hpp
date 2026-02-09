@@ -1,6 +1,7 @@
 #pragma once
 
 #include <chrono>
+#include <cstddef>
 
 class FrameTimer {
 public:
@@ -10,8 +11,10 @@ public:
     size_t operator()();
     void reset();
 
+    void relax() const;
+
 private:
-    using Clock = std::chrono::high_resolution_clock;
+    using Clock = std::chrono::steady_clock;
 
     double _delta = 0.0;
     Clock::duration _frameDuration;

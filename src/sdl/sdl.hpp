@@ -33,7 +33,7 @@ public:
 
 class Window {
 public:
-    Window(const std::string& title, int w, int h, SDL_WindowFlags flags);
+    Window(const char* title, int w, int h, SDL_WindowFlags flags);
 
 private:
     friend class Renderer;
@@ -45,7 +45,7 @@ private:
 class Renderer {
 public:
     explicit Renderer(Window& window);
-    Renderer(Window& window, const std::string& name);
+    Renderer(Window& window, const char* name);
 
     void clear();
     void setDrawColor(uint8_t r, uint8_t g, uint8_t b, uint8_t a = 255);

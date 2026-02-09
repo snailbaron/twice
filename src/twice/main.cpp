@@ -3,7 +3,11 @@
 
 #include <SDL3/SDL_main.h>
 
-int main(int argc, char* argv[])
+#include <cstdlib>
+#include <exception>
+#include <iostream>
+
+int main(int argc, char* argv[]) try
 {
     auto sdlInit = sdl::Init{SDL_INIT_AUDIO | SDL_INIT_VIDEO};
 
@@ -13,11 +17,9 @@ int main(int argc, char* argv[])
     auto timer = FrameTimer{60};
     for (;;) {
         bool done = false;
-        for (SDL_Event e; !done && SDL_PollEvent(&e); ) {
+        for (SDL_Event e; !done && SDL_PollEvent(&e);) {
             switch (e.type) {
-                case SDL_EVENT_QUIT:
-                    done = true;
-                    break;
+            case SDL_EVENT_QUIT: done = true; break;
             }
         }
         if (done) {
@@ -34,5 +36,13 @@ int main(int argc, char* argv[])
             renderer.clear();
             renderer.present();
         }
+
+        timer.relax();
     }
+} catch (const std::exception& e) {
+    std::cerr << e.what() << "\n";
+    return EXIT_FAILURE;
+} catch (...) {
+    std::cerr << "unknown error\n";
+    return EXIT_FAILURE;
 }

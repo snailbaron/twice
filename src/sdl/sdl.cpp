@@ -63,9 +63,9 @@ Init::~Init()
     _initialized = false;
 }
 
-Window::Window(const std::string& title, int w, int h, SDL_WindowFlags flags)
+Window::Window(const char* title, int w, int h, SDL_WindowFlags flags)
 {
-    _ptr.reset(check(SDL_CreateWindow(title.c_str(), w, h, flags)));
+    _ptr.reset(check(SDL_CreateWindow(title, w, h, flags)));
 }
 
 Renderer::Renderer(Window& window)
@@ -73,9 +73,9 @@ Renderer::Renderer(Window& window)
     _ptr.reset(check(SDL_CreateRenderer(window._ptr.get(), nullptr)));
 }
 
-Renderer::Renderer(Window& window, const std::string& name)
+Renderer::Renderer(Window& window, const char* name)
 {
-    _ptr.reset(check(SDL_CreateRenderer(window._ptr.get(), name.c_str())));
+    _ptr.reset(check(SDL_CreateRenderer(window._ptr.get(), name)));
 }
 
 void Renderer::clear()
